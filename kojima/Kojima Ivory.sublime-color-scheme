@@ -1,0 +1,474 @@
+// Kojima Ivory (light): orange-forward code colours from the Kojima site theme.
+// Map and contrast table: docs/research/kojima-color-map.md
+// Kept in step with "Kojima.sublime-color-scheme": same variables, globals and rules; only values differ.
+{
+    "name": "Kojima Ivory",
+    "author": "Alec Reimel",
+    "variables":
+    {
+        // Surfaces
+        "bg": "#efebe0",
+        "fill": "#e1dccf",
+        "rule": "#c4beaf",
+        // Text
+        "fg": "#141310",
+        "muted": "#625e53",
+        "comment": "#736f64",        // muted blended 12% toward bg
+        "ink": "#141310",            // dark text on solid orange
+        // Orange
+        "orange": "#ff4d00",         // fills: caret border, find match, accents (not for text on ivory: 2.8:1)
+        "orange_ink": "#b83200",     // keywords, caret (site --kojima-accent-ink)
+        "orange_fn": "#94481a",      // function names: orange-brown, tuned for contrast and distance from orange_ink/ochre
+        "selection": "#ff4d0024",    // orange wash, 14%
+        // Earth tones
+        "sage": "#52664b",
+        "slate": "#3e6674",
+        "ochre": "#806222",
+        "mauve": "#775870",
+        "error": "#ad2921",          // fills and markers
+        "red": "#ad2921",            // red text (error passes 5.7:1 on ivory)
+        // minihtml palette overrides (popups, the UI theme)
+        "--redish": "#ad2921",
+        "--orangish": "#b83200",
+        "--yellowish": "#806222",
+        "--greenish": "#52664b",
+        "--cyanish": "#3e6674",
+        "--bluish": "#3e6674",
+        "--purplish": "#775870",
+        "--pinkish": "#775870",
+    },
+    "globals":
+    {
+        "background": "var(bg)",
+        "foreground": "var(fg)",
+        "invisibles": "color(var(muted) alpha(0.35))",
+        "caret": "var(orange_ink)",
+        "block_caret": "color(var(orange) alpha(0.55))",
+        "block_caret_border": "var(orange_ink)",
+        "block_caret_underline": "var(orange_ink)",
+        "block_caret_corner_style": "square",
+        "block_caret_corner_radius": "0",
+        "line_highlight": "color(var(fill) alpha(0.55))",
+
+        "misspelling": "var(red)",
+        "fold_marker": "var(orange_ink)",
+        "minimap_border": "var(orange)",
+        "accent": "var(orange)",
+
+        "gutter": "var(bg)",
+        "gutter_foreground": "var(comment)",
+        "gutter_foreground_highlight": "var(fg)",
+
+        "line_diff_width": "2",
+        "line_diff_added": "var(sage)",
+        "line_diff_modified": "var(ochre)",
+        "line_diff_deleted": "var(error)",
+
+        "selection": "var(selection)",
+        "selection_border": "color(var(orange) alpha(0.45))",
+        "selection_border_width": "1",
+        "inactive_selection": "color(var(muted) alpha(0.18))",
+        "inactive_selection_border": "color(var(muted) alpha(0.3))",
+        "selection_corner_style": "square",
+        "selection_corner_radius": "0",
+
+        "highlight": "var(orange)",
+        "find_highlight": "var(orange)",
+        "find_highlight_foreground": "var(ink)",
+        "scroll_highlight": "var(orange)",
+        "scroll_selected_highlight": "var(fg)",
+
+        "rulers": "var(rule)",
+        "guide": "var(rule)",
+        "active_guide": "color(var(muted) alpha(0.7))",
+        "stack_guide": "color(var(muted) alpha(0.4))",
+
+        "brackets_options": "underline",
+        "brackets_foreground": "var(orange_ink)",
+        "bracket_contents_options": "underline",
+        "bracket_contents_foreground": "color(var(orange) alpha(0.5))",
+        "tags_options": "stippled_underline",
+        "tags_foreground": "var(orange_ink)",
+
+        "shadow": "color(var(bg) alpha(0))",
+        "shadow_width": "0",
+    },
+    "rules":
+    [
+        // ---------------------------------------------------------------- comments
+        {
+            "name": "Comment",
+            "scope": "comment, punctuation.definition.comment",
+            "foreground": "var(comment)",
+            "font_style": "italic",
+        },
+        {
+            "name": "Comment: doc tags",
+            "scope": "comment keyword, comment storage.type, comment entity.name.tag, comment variable.parameter, comment entity.name.type, comment support.type",
+            "foreground": "var(muted)",
+            "font_style": "italic",
+        },
+
+        // ---------------------------------------------------------------- keywords and storage (orange)
+        {
+            "name": "Keyword",
+            "scope": "keyword, keyword.control, keyword.declaration, keyword.operator.word, keyword.operator.logical.python, keyword.operator.new, storage, storage.type, storage.modifier",
+            "foreground": "var(orange_ink)",
+        },
+        {
+            "name": "Operator (symbolic)",
+            "scope": "keyword.operator",
+            "foreground": "var(muted)",
+        },
+        {
+            "name": "Language variable (this, self, super)",
+            "scope": "variable.language",
+            "foreground": "var(orange_ink)",
+            "font_style": "italic",
+        },
+
+        // ---------------------------------------------------------------- punctuation (muted)
+        {
+            "name": "Punctuation",
+            "scope": "punctuation, punctuation.separator, punctuation.terminator, punctuation.accessor, punctuation.section, punctuation.definition.generic",
+            "foreground": "var(muted)",
+        },
+        {
+            "name": "Embedded section (<?php ?>, {% %})",
+            "scope": "punctuation.section.embedded",
+            "foreground": "var(orange_ink)",
+        },
+
+        // ---------------------------------------------------------------- functions (light orange)
+        {
+            "name": "Function definition",
+            "scope": "entity.name.function, entity.name.function.constructor, entity.name.function.destructor",
+            "foreground": "var(orange_fn)",
+            "font_style": "bold",
+        },
+        {
+            "name": "Function call",
+            "scope": "variable.function, meta.function-call variable.function",
+            "foreground": "var(orange_fn)",
+        },
+        {
+            "name": "Library function / macro",
+            "scope": "support.function, support.macro",
+            "foreground": "var(orange_fn)",
+            "font_style": "italic",
+        },
+
+        // ---------------------------------------------------------------- types, classes, support (slate)
+        {
+            "name": "Entity name (fallback)",
+            "scope": "entity.name",
+            "foreground": "var(slate)",
+        },
+        {
+            "name": "Type definition",
+            "scope": "entity.name.class, entity.name.struct, entity.name.enum, entity.name.union, entity.name.trait, entity.name.interface, entity.name.impl, entity.name.type, entity.name.namespace",
+            "foreground": "var(slate)",
+            "font_style": "bold",
+        },
+        {
+            "name": "Inherited class",
+            "scope": "entity.other.inherited-class",
+            "foreground": "var(slate)",
+            "font_style": "italic",
+        },
+        {
+            "name": "Support type / class / module / constant",
+            "scope": "support, support.type, support.class, support.module, support.constant",
+            "foreground": "var(slate)",
+        },
+
+        // ---------------------------------------------------------------- variables (text)
+        {
+            "name": "Variable",
+            "scope": "variable, variable.other, variable.other.member, punctuation.definition.variable",
+            "foreground": "var(fg)",
+        },
+        {
+            "name": "Parameter",
+            "scope": "variable.parameter",
+            "foreground": "var(fg)",
+            "font_style": "italic",
+        },
+
+        // ---------------------------------------------------------------- constants and numbers (ochre)
+        {
+            "name": "Constant",
+            "scope": "constant, constant.language, constant.character, constant.other, entity.name.constant, variable.other.constant",
+            "foreground": "var(ochre)",
+        },
+        {
+            "name": "Number (with suffixes and units)",
+            "scope": "constant.numeric, storage.type.numeric, constant.numeric.suffix, keyword.other.unit",
+            "foreground": "var(ochre)",
+        },
+
+        // ---------------------------------------------------------------- strings (sage)
+        {
+            "name": "String",
+            "scope": "string, punctuation.definition.string",
+            "foreground": "var(sage)",
+        },
+        {
+            "name": "String escape / placeholder",
+            "scope": "constant.character.escape, constant.other.placeholder, constant.other.format-spec",
+            "foreground": "var(ochre)",
+        },
+        {
+            "name": "String interpolation (body)",
+            "scope": "meta.interpolation, meta.template.expression",
+            "foreground": "var(fg)",
+        },
+        {
+            "name": "String interpolation (delimiters)",
+            "scope": "punctuation.section.interpolation, punctuation.definition.template-expression, punctuation.definition.interpolation",
+            "foreground": "var(orange_ink)",
+        },
+        {
+            "name": "Regex",
+            "scope": "string.regexp",
+            "foreground": "var(mauve)",
+        },
+        {
+            "name": "Regex operators, classes, groups",
+            "scope": "string.regexp keyword, string.regexp constant.other.character-class, string.regexp punctuation.definition.group, string.regexp punctuation.definition.set, string.regexp punctuation.definition.character-class",
+            "foreground": "var(orange_fn)",
+        },
+        {
+            "name": "Regex delimiters",
+            "scope": "string.regexp punctuation.definition.string",
+            "foreground": "var(muted)",
+        },
+
+        // ---------------------------------------------------------------- decorators / annotations (mauve)
+        {
+            "name": "Decorator / annotation",
+            "scope": "variable.annotation, punctuation.definition.annotation, meta.annotation variable.function, meta.annotation support.function",
+            "foreground": "var(mauve)",
+        },
+
+        // ---------------------------------------------------------------- keys, properties, attributes (slate)
+        {
+            "name": "Mapping key (JSON, YAML)",
+            "scope": "meta.mapping.key string - meta.mapping.key meta meta | meta.mapping.key meta.mapping.key string - meta.mapping.key meta.mapping.key meta meta, meta.mapping.key punctuation.definition.string, entity.name.tag.yaml, support.type.property-name.json",
+            "foreground": "var(slate)",
+        },
+        {
+            "name": "YAML unquoted value",
+            "scope": "source.yaml string.unquoted - meta.mapping.key",
+            "foreground": "var(fg)",
+        },
+        {
+            "name": "Attribute name",
+            "scope": "entity.other.attribute-name",
+            "foreground": "var(slate)",
+        },
+
+        // ---------------------------------------------------------------- tags (mauve)
+        {
+            "name": "Tag name",
+            "scope": "entity.name.tag",
+            "foreground": "var(mauve)",
+        },
+        {
+            "name": "Tag punctuation",
+            "scope": "punctuation.definition.tag",
+            "foreground": "var(muted)",
+        },
+        {
+            "name": "Component tag (JSX)",
+            "scope": "entity.name.tag.component, meta.tag support.class.component",
+            "foreground": "var(slate)",
+        },
+
+        // ---------------------------------------------------------------- CSS
+        {
+            "name": "CSS property name",
+            "scope": "support.type.property-name",
+            "foreground": "var(slate)",
+        },
+        {
+            "name": "CSS property value",
+            "scope": "support.constant.property-value, support.constant.color, constant.other.color",
+            "foreground": "var(ochre)",
+        },
+        {
+            "name": "CSS selector (class, id, pseudo)",
+            "scope": "entity.other.attribute-name.class.css, entity.other.attribute-name.id.css, entity.other.pseudo-class, entity.other.pseudo-element, entity.other.attribute-name.class punctuation.definition.entity, entity.other.attribute-name.id punctuation.definition.entity, entity.other.pseudo-class punctuation.definition.entity, entity.other.pseudo-element punctuation.definition.entity",
+            "foreground": "var(orange_fn)",
+        },
+        {
+            "name": "CSS custom property",
+            "scope": "variable.other.custom-property, entity.other.custom-property",
+            "foreground": "var(fg)",
+        },
+        {
+            "name": "CSS vendor prefix",
+            "scope": "support.type.vendor-prefix",
+            "foreground": "var(muted)",
+        },
+        {
+            "name": "CSS other names (animation, counter, layer)",
+            "scope": "entity.other.animation-name, entity.other.counter-name, entity.other.layer, entity.other.container",
+            "foreground": "var(ochre)",
+        },
+
+        // ---------------------------------------------------------------- invalid
+        {
+            "name": "Invalid",
+            "scope": "invalid, invalid.illegal",
+            "foreground": "var(red)",
+            "background": "color(var(error) alpha(0.10))",
+        },
+        {
+            "name": "Deprecated",
+            "scope": "invalid.deprecated",
+            "foreground": "var(ochre)",
+            "background": "color(var(ochre) alpha(0.03))",
+            "font_style": "italic",
+        },
+
+        // ---------------------------------------------------------------- markup
+        {
+            "name": "Markup heading",
+            "scope": "markup.heading, markup.heading entity.name.section, markup.heading punctuation.definition.heading",
+            "foreground": "var(orange_ink)",
+            "font_style": "bold",
+        },
+        {
+            "name": "Section name",
+            "scope": "entity.name.section",
+            "foreground": "var(orange_ink)",
+            "font_style": "bold",
+        },
+        {
+            "name": "Markup bold",
+            "scope": "markup.bold",
+            "font_style": "bold",
+        },
+        {
+            "name": "Markup italic",
+            "scope": "markup.italic",
+            "font_style": "italic",
+        },
+        {
+            "name": "Markup underline",
+            "scope": "markup.underline",
+            "font_style": "underline",
+        },
+        {
+            "name": "Markup bold italic",
+            "scope": "markup.italic markup.bold | markup.bold markup.italic",
+            "font_style": "bold italic",
+        },
+        {
+            "name": "Markup emphasis delimiters",
+            "scope": "text punctuation.definition.bold, text punctuation.definition.italic, text punctuation.definition.strikethrough",
+            "foreground": "var(muted)",
+        },
+        {
+            "name": "Markup code",
+            "scope": "markup.raw, markup.raw.inline, markup.raw.block",
+            "foreground": "var(sage)",
+        },
+        {
+            "name": "Markup inline code background",
+            "scope": "markup.raw.inline",
+            "background": "color(var(fill) alpha(0.6))",
+        },
+        {
+            "name": "Markup code fence",
+            "scope": "punctuation.definition.raw, meta.code-fence punctuation.definition, constant.other.language-name",
+            "foreground": "var(muted)",
+        },
+        {
+            "name": "Markup link",
+            "scope": "markup.underline.link, string.other.link, meta.link entity.name.reference, constant.other.reference.link",
+            "foreground": "var(slate)",
+        },
+        {
+            "name": "Markup quote",
+            "scope": "markup.quote, markup.quote punctuation.definition.blockquote",
+            "foreground": "var(muted)",
+            "font_style": "italic",
+        },
+        {
+            "name": "Markup list bullet",
+            "scope": "markup.list punctuation.definition.list_item, markup.list.numbered.bullet, markup.list.unnumbered.bullet",
+            "foreground": "var(orange_ink)",
+        },
+        {
+            "name": "Markup rule",
+            "scope": "punctuation.definition.thematic-break, meta.separator",
+            "foreground": "var(muted)",
+        },
+
+        // ---------------------------------------------------------------- diff
+        {
+            "name": "Diff header",
+            "scope": "meta.diff, meta.diff.header, meta.diff.range, meta.diff.index, punctuation.definition.range.diff",
+            "foreground": "var(slate)",
+        },
+        {
+            "name": "Diff inserted",
+            "scope": "markup.inserted, punctuation.definition.inserted",
+            "foreground": "var(sage)",
+        },
+        {
+            "name": "Diff deleted",
+            "scope": "markup.deleted, punctuation.definition.deleted",
+            "foreground": "var(red)",
+        },
+        {
+            "name": "Diff changed",
+            "scope": "markup.changed, punctuation.definition.changed",
+            "foreground": "var(ochre)",
+        },
+        {
+            "name": "Inline diff: deleted",
+            "scope": "diff.deleted",
+            "background": "color(var(error) alpha(0.16))",
+        },
+        {
+            "name": "Inline diff: deleted chars",
+            "scope": "diff.deleted.char",
+            "background": "color(var(error) alpha(0.32))",
+        },
+        {
+            "name": "Inline diff: inserted",
+            "scope": "diff.inserted",
+            "background": "color(var(sage) alpha(0.14))",
+        },
+        {
+            "name": "Inline diff: inserted chars",
+            "scope": "diff.inserted.char",
+            "background": "color(var(sage) alpha(0.28))",
+        },
+
+        // ---------------------------------------------------------------- Sublime build output / find results
+        {
+            "name": "Message: error",
+            "scope": "message.error",
+            "foreground": "var(red)",
+        },
+        {
+            "name": "Message: warning",
+            "scope": "message.warning",
+            "foreground": "var(ochre)",
+        },
+        {
+            "name": "Message: info",
+            "scope": "message.info",
+            "foreground": "var(slate)",
+        },
+        {
+            "name": "Find in files: match line number",
+            "scope": "constant.numeric.line-number.match",
+            "foreground": "var(orange_ink)",
+        },
+    ],
+}

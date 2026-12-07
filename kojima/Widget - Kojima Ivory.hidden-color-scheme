@@ -1,0 +1,82 @@
+// Widget colours for the Kojima Ivory UI theme: find panel, command palette and other input fields.
+// Kept in step with "Widget - Kojima.hidden-color-scheme"; only variable values differ.
+{
+    "name": "Kojima Ivory Widgets",
+    "author": "Alec Reimel",
+    "variables":
+    {
+        "field": "#f8f5ed",          // surface
+        "fg": "#141310",
+        "muted": "#625e53",
+        "comment": "#736f64",
+        "orange": "#ff4d00",
+        "orange_ink": "#b83200",
+        "selection": "#ff4d0024",
+        "sage": "#52664b",
+        "slate": "#3e6674",
+        "ochre": "#806222",
+        "mauve": "#775870",
+    },
+    "globals":
+    {
+        "background": "var(field)",
+        "foreground": "var(fg)",
+        "caret": "var(orange_ink)",
+        "invisibles": "color(var(muted) alpha(0.35))",
+        "selection": "var(selection)",
+        "selection_border": "color(var(orange) alpha(0.45))",
+        "selection_border_width": "1",
+        "inactive_selection": "color(var(muted) alpha(0.18))",
+        "inactive_selection_border": "color(var(muted) alpha(0))",
+        "selection_corner_style": "square",
+        "selection_corner_radius": "0",
+        "block_caret_corner_style": "square",
+        "bracket_contents_options": "stippled_underline",
+        "shadow": "color(var(field) alpha(0))",
+        "shadow_width": "0",
+    },
+    "rules":
+    [
+        {
+            "name": "Comment",
+            "scope": "comment",
+            "foreground": "var(comment)",
+            "font_style": "italic",
+        },
+        {
+            "name": "Keyword",
+            "scope": "keyword, storage",
+            "foreground": "var(orange_ink)",
+        },
+        {
+            "name": "Support",
+            "scope": "support.constant",
+            "foreground": "var(slate)",
+        },
+        {
+            "name": "Operator",
+            "scope": "keyword.operator",
+            "foreground": "var(muted)",
+        },
+        {
+            "name": "Constant",
+            "scope": "constant",
+            "foreground": "var(ochre)",
+        },
+        {
+            "name": "String",
+            "scope": "string",
+            "foreground": "var(sage)",
+        },
+        {
+            "name": "Escape",
+            "scope": "constant.character.escape",
+            "foreground": "var(mauve)",
+        },
+        {
+            "name": "Punctuation",
+            "scope": "punctuation",
+            "foreground": "var(muted)",
+        },
+    ],
+}
