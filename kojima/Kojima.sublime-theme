@@ -1,0 +1,26 @@
+// Kojima (charcoal, dark). Variable overrides only; all rules live in shared/Areimel Base.sublime-theme.
+// Tokens: kojima-astro-template/src/styles/kojima.css (html[data-theme="kojima"].dark).
+{
+	"extends": "Areimel Base.sublime-theme",
+	"variables":
+	{
+		"bg": "#141310",          // --background; same as Kojima.sublime-color-scheme
+		"surface": "#1c1b17",     // --card
+		"fill": "#292720",        // --secondary / --muted
+		"fill_hover": "#363229",  // --accent (shadcn hover)
+		"rule": "#3f3b31",        // --border
+		"text": "#efebe0",        // --foreground
+		"text_muted": "#aaa596",  // --muted-foreground
+		"accent": "#ff4d00",      // --primary
+		"accent_text": "#ff4d00", // --kojima-accent-ink
+		"on_accent": "#141310",   // --primary-foreground
+		"error": "#b52d24",       // --destructive
+		"green": "#a4b58a",       // sage
+		"yellow": "#d8b971",      // ochre
+		"blue": "#8eafb9",        // slate
+		"purple": "#c3a0b7",      // mauve
+
+		"title_bar_style": "dark",
+		"dark_content": true,
+	},
+}

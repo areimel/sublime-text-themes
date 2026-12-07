@@ -16,8 +16,8 @@
 - [x] README.md index + link check
 
 ## Stage 3: shared base + tools
-- [ ] Variable contract for `shared/Areimel Base.sublime-theme`
-- [ ] Base rules: tabs, sidebar, panels + palette, status bar, scroll bars, inputs
+- [x] Variable contract for `shared/Areimel Base.sublime-theme`
+- [x] Base rules: tabs, sidebar, panels + palette, status bar, scroll bars, inputs
 - [x] tools/validate.py, tools/install.py
 
 ## Stage 4: Kojima code colors
@@ -27,8 +27,8 @@
 - [x] samples/ in ~8 languages
 
 ## Stage 5: Kojima UI themes
-- [ ] Kojima.sublime-theme, Kojima Ivory.sublime-theme
-- [ ] Link into Sublime, clear console errors
+- [x] Kojima.sublime-theme, Kojima Ivory.sublime-theme
+- [x] Link into Sublime, clear console errors
 
 ## Stage 6: review + docs
 - [ ] Independent review against research docs

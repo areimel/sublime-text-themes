@@ -1,0 +1,26 @@
+// Kojima Ivory (light). Variable overrides only; all rules live in shared/Areimel Base.sublime-theme.
+// Tokens: kojima-astro-template/src/styles/kojima.css (html[data-theme="kojima"]).
+{
+	"extends": "Areimel Base.sublime-theme",
+	"variables":
+	{
+		"bg": "#efebe0",          // --background; same as Kojima Ivory.sublime-color-scheme
+		"surface": "#f8f5ed",     // --card
+		"fill": "#e1dccf",        // --secondary / --muted
+		"fill_hover": "#dad4c5",  // --accent (shadcn hover)
+		"rule": "#c4beaf",        // --border
+		"text": "#141310",        // --foreground
+		"text_muted": "#625e53",  // --muted-foreground
+		"accent": "#ff4d00",      // --primary
+		"accent_text": "#b83200", // --kojima-accent-ink
+		"on_accent": "#141310",   // --primary-foreground
+		"error": "#ad2921",       // --destructive
+		"green": "#52664b",       // sage
+		"yellow": "#806222",      // ochre
+		"blue": "#3e6674",        // slate
+		"purple": "#775870",      // mauve
+
+		"title_bar_style": "light",
+		"dark_content": false,
+	},
+}

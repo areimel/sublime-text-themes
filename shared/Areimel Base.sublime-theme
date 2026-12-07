@@ -1,0 +1,589 @@
+// Areimel Base: the shared UI theme for every theme in the "Areimel Themes" package.
+//
+// It extends Sublime's Default theme and does three things, in this order:
+//   1. Defines a small SEMANTIC variable set (bg, surface, fill, rule, text, accent ...). A concrete theme
+//      (e.g. kojima/Kojima.sublime-theme) extends this file and overrides ONLY these variables.
+//   2. Re-points Default's own variables (ui_bg, sidebar_*, quick_panel_*, vcs_*, file_tab_* ...) at the
+//      semantic ones, giving the *light* and *dark* variants the same value, so nothing depends on the
+//      color scheme's luminosity bucket (file_light / file_dark ...).
+//   3. Appends rules for what Default hard-codes (textures, rounded shapes, shadows, opacities, layout).
+//      Theme rules have no specificity: a later rule wins for the keys it sets, so these come after Default's.
+//
+// The variable contract is documented in docs/research/base-theme-contract.md.
+// Requires Sublime Text build 4107 or newer.
+{
+	"extends": "Default.sublime-theme",
+	"variables":
+	{
+		// ------------------------------------------------------------------
+		// 1. Semantic contract. Themes override these and nothing else.
+		//    Defaults: a neutral dark grey palette, so Base alone is usable.
+		// ------------------------------------------------------------------
+
+		// Surfaces
+		"bg": "#1e1e1e",            // editor background; tab strip, unselected tabs. Keep equal to the color scheme background.
+		"surface": "#252526",       // raised chrome: sidebar, panels, status bar, overlays, popups, tooltips, selected tab
+		"fill": "#333333",          // selected rows, buttons, active toggles, input-like fills
+		"fill_hover": "#3d3d3d",    // hover over a fill (buttons, selected rows)
+		"rule": "#3c3c3c",          // 1px hairlines and control borders
+
+		// Text
+		"text": "#e2e2e2",          // primary text; selected / hovered labels
+		"text_muted": "#a3a3a3",    // quiet labels: sidebar, unselected tabs, status bar, paths
+
+		// Accent
+		"accent": "#5c9ae6",        // fills and markers: tab underline, modified dot, active-row marker, checkbox
+		"accent_text": "#5c9ae6",   // accent as readable text: quick panel match letters, auto-complete matches
+		"on_accent": "#1e1e1e",     // text / glyph drawn on an accent fill (checkbox tick)
+
+		// Status hues
+		"error": "#e06c6c",         // git deleted / missing, deleted files
+		"green": "#93bf7f",         // git added / untracked, new files
+		"yellow": "#d9b45f",        // git modified
+		"blue": "#7fa8d9",          // links, git staged, types in kind badges
+		"purple": "#b48ed9",        // git unmerged, markup kind badges
+
+		// Type
+		"font_face": "system",
+		"font_size_sm": 11,
+		"font_size": 12,
+		"font_size_lg": 13,
+		"font_size_title": 24,
+
+		// Geometry and mode
+		"tab_height": 32,                     // DIPs
+		"tab_underline_margin": [0, 0, 0, 2], // 9-slice margin of the selected-tab underline: last number = thickness in DIPs
+		"rule_size": 1,                       // border between split editor groups, DIPs
+		"title_bar_style": "dark",            // "dark" or "light"
+		"dark_content": true,                 // true for dark themes; picks light/dark variants of sidebar & palette content
+
+		// ------------------------------------------------------------------
+		// 2. Default's variables, re-pointed at the contract (light = dark).
+		// ------------------------------------------------------------------
+
+		// General
+		"base_tint": "var(text)",           // -> icon_tint, shape_tint
+		"ui_bg": "var(surface)",            // -> popup_control
+		"text_fg": "var(text)",             // -> label_color, button_label_color
+		"link_fg": "var(blue)",
+		"button_bg": "var(fill)",
+		"button_label_shadow": "transparent",
+
+		// Side bar
+		"sidebar_bg": "var(surface)",
+		"sidebar_row_selected": "var(fill)",
+		"sidebar_heading": "var(text_muted)",
+		"sidebar_heading_shadow": "transparent",
+		"sidebar_label": "var(text_muted)",
+		"sidebar_label_selected": "var(text)",
+		"sidebar_label_ignored": "color(var(text_muted) a(0.6))",
+		"sidebar_button_tint": "var(text_muted)",
+		"sidebar_button_new_tint": "var(green)",
+		"sidebar_button_modified_tint": "var(text_muted)",
+		"sidebar_button_deleted_tint": "var(error)",
+
+		// Scroll pucks (all modes, all places)
+		"scroll_bar_bg": "var(text_muted)",
+		"scroll_bar_puck_bg": "var(text_muted)",
+		"scroll_bar_dark_bg": "var(text_muted)",
+		"scroll_bar_puck_dark_bg": "var(text_muted)",
+		"sidebar_scroll_bar_bg": "var(text_muted)",
+		"sidebar_scroll_bar_puck_bg": "var(text_muted)",
+
+		// Git status badges. green = added/untracked, yellow = modified, error = deleted/missing.
+		"vcs_untracked": "var(green)",
+		"vcs_added": "var(green)",
+		"vcs_modified": "var(yellow)",
+		"vcs_staged": "var(blue)",
+		"vcs_missing": "var(error)",
+		"vcs_deleted": "var(error)",
+		"vcs_unmerged": "var(purple)",
+
+		// Panels, dialogs, progress, tooltips
+		"switch_project_bg": "var(surface)",
+		"panel_bg": "var(surface)",
+		"progress_bar_bg": "var(fill)",
+		"progress_bar_fg": "var(accent)",
+		"dialog_bg": "var(surface)",
+		"dialog_button_bg": "var(fill)",
+		"icon_button_highlight": "var(fill)",
+		"tool_tip_bg": "var(surface)",
+		"tool_tip_fg": "var(text)",
+
+		// Tab strip. Every luminosity bucket gets the same flat colors.
+		"tabset_button_light_tint": "var(text_muted)",
+		"tabset_dark_tint_mod": "transparent",
+		"tabset_medium_dark_tint_mod": "transparent",
+		"tabset_medium_tint_mod": "transparent",
+		"tabset_light_tint_mod": "transparent",
+		"tabset_dark_bg": "var(bg)",
+		"tabset_medium_dark_bg": "var(bg)",
+		"tabset_medium_bg": "var(bg)",
+		"tabset_light_bg": "var(bg)",
+
+		// Tabs: angled-style tints and labels (angled is forced square by the rules below, but its label rules remain)
+		"file_tab_angled_unselected_dark_tint": "transparent",
+		"file_tab_angled_unselected_medium_dark_tint": "transparent",
+		"file_tab_angled_unselected_medium_tint": "transparent",
+		"file_tab_angled_unselected_light_tint": "transparent",
+		"file_tab_angled_unselected_label_color": "var(text_muted)",
+		"file_tab_angled_unselected_label_shadow": "transparent",
+		"file_tab_angled_unselected_medium_label_color": "var(text_muted)",
+		"file_tab_angled_unselected_medium_label_shadow": "transparent",
+		"file_tab_angled_unselected_light_label_color": "var(text_muted)",
+		"file_tab_angled_unselected_light_label_shadow": "transparent",
+
+		// Tabs: labels
+		"file_tab_unselected_label_color": "var(text_muted)",
+		"file_tab_unselected_light_label_color": "var(text_muted)",
+		"file_tab_selected_label_color": "var(text)",
+		"file_tab_selected_light_label_color": "var(text)",
+
+		// Tabs: close button / git tints
+		"file_tab_highlight_new_tint": "var(green)",
+		"file_tab_highlight_deleted_tint": "var(error)",
+		"file_tab_close_dark_tint": "var(text_muted)",
+		"file_tab_close_dark_new_tint": "var(green)",
+		"file_tab_close_dark_modified_tint": "var(text_muted)",
+		"file_tab_close_dark_deleted_tint": "var(error)",
+		"file_tab_close_light_tint": "var(text_muted)",
+		"file_tab_close_light_new_tint": "var(green)",
+		"file_tab_close_light_modified_tint": "var(text_muted)",
+		"file_tab_close_light_deleted_tint": "var(error)",
+
+		// Quick panel (command palette, goto anything)
+		"overlay_bg": "var(surface)",
+		"quick_panel_label_color": "var(text)",
+		"quick_panel_path_label_color": "var(text_muted)",
+		"quick_panel_matched_label_color": "var(accent_text)",
+		"quick_panel_matched_path_label_color": "var(accent_text)",
+		"quick_panel_selected_row_bg": "var(fill)",
+		"quick_panel_selected_label_color": "var(text)",
+		"quick_panel_selected_path_label_color": "var(text_muted)",
+		"quick_panel_selected_matched_label_color": "var(accent_text)",
+		"quick_panel_selected_matched_path_label_color": "var(accent_text)",
+
+		// Minimap viewport
+		"viewport_always_visible_color": "color(var(text_muted) a(0.18))",
+		"viewport_hide_show_color": "color(var(text_muted) a(0.25))",
+
+		// Auto-complete. tint_modifier at full alpha replaces the scheme background with `surface`.
+		"auto_complete_bg_dark_tint": "var(surface)",
+		"auto_complete_bg_light_tint": "var(surface)",
+		"auto_complete_selected_row_dark_tint": "var(fill)",
+		"auto_complete_selected_row_light_tint": "var(fill)",
+		"auto_complete_text_dark_tint": "var(accent_text)",
+		"auto_complete_text_light_tint": "var(accent_text)",
+		"auto_complete_detail_pane_dark_tint": "var(surface)",
+		"auto_complete_detail_pane_light_tint": "var(surface)",
+		"auto_complete_detail_panel_mono_dark_bg": "var(fill)",
+		"auto_complete_detail_panel_mono_light_bg": "var(fill)",
+
+		// Kind badges (palette + auto-complete), echoing the code colors
+		"kind_function_color": "var(accent_text)",
+		"kind_keyword_color": "var(accent_text)",
+		"kind_markup_color": "var(purple)",
+		"kind_namespace_color": "var(blue)",
+		"kind_navigation_color": "var(yellow)",
+		"kind_snippet_color": "var(green)",
+		"kind_type_color": "var(blue)",
+		"kind_variable_color": "var(text)",
+		"kind_name_label_border_color": "var(rule)",
+
+		// Status bar
+		"status_bar_bg": "var(surface)",
+		"status_bar_label_color": "var(text_muted)",
+		"status_bar_label_shadow": "transparent",
+
+		// Radio buttons and checkboxes
+		"radio_back": "var(bg)",
+		"radio_border-unselected": "var(text_muted)",
+		"radio_selected": "var(accent)",
+		"radio_border-selected": "var(accent)",
+		"checkbox_back": "var(bg)",
+		"checkbox_border-unselected": "var(text_muted)",
+		"checkbox_selected": "var(accent)",
+		"checkbox_border-selected": "var(accent)",
+		"checkbox-disabled": "var(rule)",
+	},
+	"rules":
+	[
+		// ==================================================================
+		// 3. House-style rules. One solid white texture (shared/assets/solid.png)
+		//    draws every hairline, border and underline: as a 9-slice with
+		//    draw_center false, only the edge(s) named by inner_margin are drawn.
+		//      [0, 0, 1, 0] right   [1, 0, 0, 0] left
+		//      [0, 1, 0, 0] top     [0, 0, 0, 1] bottom    1 = all four sides
+		// ==================================================================
+
+		// ---------------- Title bar ----------------
+		{
+			"class": "title_bar",
+			"style": "var(title_bar_style)",
+		},
+		{
+			"class": "title_bar",
+			"settings": ["themed_title_bar"],
+			"bg": "var(surface)",
+			"fg": "var(text)",
+		},
+
+		// ---------------- Side bar ----------------
+		// Right-edge hairline; the 1px content margin keeps row highlights off it.
+		{
+			"class": "sidebar_container",
+			"content_margin": [0, 0, 1, 0],
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": [0, 0, 1, 0],
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+		{
+			"class": "sidebar_container",
+			"settings": ["sidebar_on_right"],
+			"content_margin": [1, 0, 0, 0],
+			"layer1.inner_margin": [1, 0, 0, 0],
+		},
+		{
+			"class": "sidebar_tree",
+			"dark_content": "var(dark_content)",
+		},
+		// Rows: flat fill; hover is a lighter wash of it; the open file gets a 2px accent marker on the left.
+		{
+			"class": "tree_row",
+			"layer0.tint": "var(fill)",
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": [2, 0, 0, 0],
+			"layer1.draw_center": false,
+			"layer1.tint": "var(accent)",
+			"layer1.opacity": 0.0,
+		},
+		{
+			"class": "tree_row",
+			"attributes": ["selectable", "hover"],
+			"layer0.opacity": 0.6,
+		},
+		{
+			"class": "tree_row",
+			"attributes": ["selected"],
+			"layer0.opacity": 1.0,
+		},
+		{
+			"class": "tree_row",
+			"attributes": ["selected", "hover"],
+			"layer0.tint": "var(fill_hover)",
+		},
+		{
+			"class": "tree_row",
+			"attributes": ["highlighted"],
+			"layer0.opacity": 1.0,
+			"layer1.opacity": 1.0,
+		},
+		// Labels are quiet; hover and selection bring them up to `text`.
+		{
+			"class": "sidebar_label",
+			"parents": [{"class": "tree_row", "attributes": ["hover"]}],
+			"fg": "var(text)",
+		},
+		{
+			"class": "sidebar_label",
+			"parents": [{"class": "tree_row", "attributes": ["selected"]}],
+			"fg": "var(text)",
+		},
+		// Open Files: an unsaved file shows an accent dot.
+		{
+			"class": "close_button",
+			"attributes": ["!hover", "dirty"],
+			"layer0.tint": "var(accent)",
+			"layer0.opacity": 1.0,
+		},
+
+		// ---------------- Tab strip ----------------
+		// Flat `bg` strip with a bottom hairline; geometry is the same for every file_tab_style.
+		{
+			"class": "tabset_control",
+			"tab_height": "var(tab_height)",
+			"tab_overlap": 0,
+			"connector_height": 0,
+			"spacing": 0,
+			"tint_index": -1,
+			"tint_modifier": "transparent",
+			"layer0.tint": "var(bg)",
+			"layer0.opacity": 1.0,
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": [0, 0, 0, 1],
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+		{
+			"class": "tab_connector",
+			"layer0.texture": "",
+			"layer0.opacity": 0.0,
+		},
+
+		// ---------------- Tabs ----------------
+		// Square, tint-only layers, whatever `file_tab_style` says:
+		//   layer0  strip color (opaque, keeps the whole tab clickable)
+		//   layer1  `surface` fill: selected, and on hover
+		//   layer2  accent underline: selected (and faint on modified tabs with highlight_modified_tabs)
+		//   layer3  bottom hairline continuing the strip's rule under unselected tabs
+		{
+			"class": "tab_control",
+			"tint_index": -1,
+			"accent_tint_index": -1,
+			"tint_modifier": "transparent",
+			"hit_test_level": 0.0,
+			"content_margin": [14, 4, 10, 4],
+
+			"layer0.texture": "",
+			"layer0.inner_margin": 0,
+			"layer0.tint": "var(bg)",
+			"layer0.opacity": 1.0,
+
+			"layer1.texture": "",
+			"layer1.inner_margin": 0,
+			"layer1.tint": "var(surface)",
+			"layer1.opacity": { "target": 0.0, "speed": 5.0, "interpolation": "smoothstep" },
+
+			"layer2.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer2.inner_margin": "var(tab_underline_margin)",
+			"layer2.draw_center": false,
+			"layer2.tint": "var(accent)",
+			"layer2.opacity": 0.0,
+
+			"layer3.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer3.inner_margin": [0, 0, 0, 1],
+			"layer3.draw_center": false,
+			"layer3.tint": "var(rule)",
+			"layer3.opacity": 1.0,
+		},
+		{
+			"class": "tab_control",
+			"attributes": ["!selected", "hover"],
+			"layer1.opacity": { "target": 1.0, "speed": 5.0, "interpolation": "smoothstep" },
+		},
+		{
+			"class": "tab_control",
+			"attributes": ["selected"],
+			"layer1.opacity": 1.0,
+			"layer2.opacity": 1.0,
+			"layer3.opacity": 0.0,
+		},
+		// Selected tab of an unfocused group: dimmer underline.
+		{
+			"class": "tab_control",
+			"attributes": ["selected", "!highlighted"],
+			"layer2.opacity": 0.5,
+		},
+		{
+			"class": "tab_control",
+			"attributes": ["dirty", "!selected"],
+			"settings": ["highlight_modified_tabs"],
+			"layer2.opacity": 0.5,
+			"layer3.opacity": 0.0,
+		},
+		// Close-button placement (re-stated because the base tab rule above resets content_margin).
+		{
+			"class": "tab_control",
+			"settings": ["show_tab_close_buttons_on_left"],
+			"content_margin": [10, 4, 14, 4],
+		},
+		{
+			"class": "tab_control",
+			"settings": ["!show_tab_close_buttons"],
+			"content_margin": [14, 4, 14, 4],
+		},
+		// Labels: full opacity, color from the file_tab_*_label_color variables (muted / text).
+		{
+			"class": "tab_label",
+			"opacity": 1.0,
+		},
+		// Unsaved tab: accent dot.
+		{
+			"class": "tab_close_button",
+			"attributes": ["!hover"],
+			"parents": [{"class": "tab_control", "attributes": ["dirty"]}],
+			"layer0.tint": "var(accent)",
+			"layer0.opacity": 1.0,
+		},
+		// Strip buttons: Default only tints them on light schemes; tint them always.
+		{
+			"class": "scroll_tabs_left_button",
+			"layer0.tint": "var(text_muted)",
+		},
+		{
+			"class": "scroll_tabs_right_button",
+			"layer0.tint": "var(text_muted)",
+		},
+		{
+			"class": "new_tab_button",
+			"layer0.tint": "var(text_muted)",
+		},
+		{
+			"class": "show_tabs_dropdown_button",
+			"layer0.tint": "var(text_muted)",
+		},
+
+		// ---------------- Editor groups ----------------
+		{
+			"class": "grid_layout_control",
+			"border_color": "var(rule)",
+			"border_size": "var(rule_size)",
+		},
+		{
+			"class": "fold_button_control",
+			"layer0.tint": "var(text_muted)",
+		},
+
+		// ---------------- Overlays: command palette, goto anything ----------------
+		{
+			"class": "overlay_control",
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": 1,
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+		{
+			"class": "quick_panel",
+			"dark_content": "var(dark_content)",
+		},
+
+		// ---------------- Popups and auto-complete ----------------
+		{
+			"class": "popup_shadow",
+			"layer0.opacity": 0.0,
+			"content_margin": 0,
+		},
+		{
+			"class": "popup_control",
+			"content_margin": 1,
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": 1,
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+
+		// ---------------- Panels: find, console, output ----------------
+		{
+			"class": "panel_control",
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": [0, 1, 0, 0],
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+
+		// ---------------- Inputs ----------------
+		// Flat field: layer0 keeps tint_index 0 (the widget color scheme's background), layer1 is a 1px border.
+		{
+			"class": "text_line_control",
+			"layer0.texture": "",
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": 1,
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+		{
+			"class": "text_line_control",
+			"parents": [{"class": "overlay_control"}],
+			"font.face": "var(font_face)",
+		},
+		{
+			"class": "text_line_control",
+			"parents": [{"class": "switch_project_window"}],
+			"font.face": "var(font_face)",
+		},
+
+		// ---------------- Buttons ----------------
+		{
+			"class": "button_control",
+			"layer0.texture": "",
+			"layer0.tint": "var(fill)",
+			"layer0.opacity": 1.0,
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": 1,
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+		{
+			"class": "button_control",
+			"attributes": ["hover"],
+			"layer0.tint": "var(fill_hover)",
+		},
+		{
+			"class": "button_control",
+			"attributes": ["pressed"],
+			"layer0.tint": "var(rule)",
+		},
+		{
+			"class": "button_control",
+			"attributes": ["disabled"],
+			"layer0.opacity": 0.5,
+			"layer1.opacity": 0.5,
+		},
+		// Find-panel toggles (regex, case, whole word ...): flat fill plus an accent underline when on.
+		{
+			"class": "icon_button_control",
+			"layer0.texture": "",
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": [0, 0, 0, 2],
+			"layer1.draw_center": false,
+			"layer1.tint": "var(accent)",
+			"layer1.opacity": 0.0,
+		},
+		{
+			"class": "icon_button_control",
+			"attributes": ["selected"],
+			"layer1.opacity": 1.0,
+		},
+
+		// ---------------- Checkboxes and radio buttons ----------------
+		// Checked: accent box / disc with an on_accent mark (applies to radio buttons too).
+		{
+			"class": "checkbox_box_control",
+			"parents": [{"class": "checkbox_control", "attributes": ["checked"]}],
+			"layer0.tint": "var(accent)",
+			"layer2.tint": "var(on_accent)",
+		},
+
+		// ---------------- Tooltips ----------------
+		{
+			"class": "tool_tip_control",
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": 1,
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+
+		// ---------------- Status bar ----------------
+		{
+			"class": "status_bar",
+			"content_margin": [8, 1, 8, 0],
+			"layer1.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer1.inner_margin": [0, 1, 0, 0],
+			"layer1.draw_center": false,
+			"layer1.tint": "var(rule)",
+			"layer1.opacity": 1.0,
+		},
+
+		// ---------------- Scroll bars ----------------
+		// No visible track (its texture stays, so Default's bar geometry is unchanged); a square puck tinted from
+		// the scroll variables, opacity as in Default. solid.png is 4px wide vs Default's 7px scroll.png.
+		{
+			"class": "scroll_track_control",
+			"layer0.opacity": 0.0,
+		},
+		{
+			"class": "puck_control",
+			"layer0.texture": "Areimel Themes/shared/assets/solid.png",
+			"layer0.inner_margin": 1,
+		},
+	]
+}
