@@ -1,0 +1,41 @@
+diff --git a/station/monitor.py b/station/monitor.py
+index 3f2a9c1..8b04d7e 100644
+--- a/station/monitor.py
++++ b/station/monitor.py
+@@ -1,12 +1,14 @@
+ """Signal monitoring station: ingest, score and report."""
+
+ import logging
+-import re
++import re  # band-line patterns
++from typing import Iterable
+ from dataclasses import dataclass
+
+ log = logging.getLogger("kestrel.monitor")
+
+-NOISE_FLOOR = -97.5
++NOISE_FLOOR = -97.5  # dBm
++MAX_HISTORY = 0xFF
+
+
+ @dataclass
+@@ -21,10 +23,18 @@
+
+
+ def is_hot(s: Sighting) -> bool:
+-    return s.snr > 0
++    return s.snr > 0 and s.freq_mhz >= 1e2
+
+
+ def report(s: Sighting) -> str:
+     return f"{s.band} {s.freq_mhz:.1f}"
++
++
++def label(s: Sighting) -> str:
++    return f"[{s.band}]"
++
++
++def tag(s: Sighting, prefix: str = "rx") -> str:
++    return f"{prefix}:{s.band}"
+
+

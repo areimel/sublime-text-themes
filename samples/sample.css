@@ -1,0 +1,71 @@
+@charset "UTF-8";
+/* Kestrel station theme: field-trial dashboard styles.
+   Colours are placeholders for the eyeball test. */
+@import url("https://example.com/fonts/mono.css");
+
+:root {
+  --signal-hot: #ff5b3a;
+  --signal-warm: #ffb347;
+  --signal-cool: rgb(72 186 255 / 0.85);
+  --noise-floor: -97.5dBm;
+  --gutter: 0.75rem;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font: 400 14px/1.5 "Fira Code", ui-monospace, monospace;
+  background: #0d1117;
+  color: #c9d1d9;
+}
+
+.panel > header h2::after {
+  content: "\2022 live";
+  color: var(--signal-cool);
+}
+
+.row {
+  display: flex;
+  gap: calc(var(--gutter) * 2);
+  padding: .25em 0;
+  border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+  transition: background-color 120ms ease-in-out;
+}
+
+.row:hover,
+.row:focus-visible {
+  background-color: hsl(210deg 30% 18%);
+  outline: 2px solid var(--signal-warm);
+}
+
+.badge-hf { background: var(--signal-hot); }
+.badge-vhf[data-state="on"] { background: var(--signal-warm); }
+a[href^="https"]::after { content: " \2197"; }
+
+.meter {
+  width: 100%;
+  height: 8px;
+  background: linear-gradient(90deg, #2ea043 0%, #d29922 60%, #f85149 100%);
+  border-radius: var(--radius);
+  transform: rotate(0deg) translateZ(0);
+}
+
+.row > strong {
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 4px rgb(0 0 0 / 40%);
+}
+
+@media (max-width: 600px) and (prefers-reduced-motion: no-preference) {
+  .row { flex-direction: column; }
+}
+
+.alarm {
+  animation: pulse 1.2s infinite;
+  color: #f00 !important;
+}

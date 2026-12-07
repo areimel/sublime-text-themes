@@ -1,0 +1,49 @@
+# Kestrel-7 station configuration (sample for theme testing).
+---
+station: &station
+  id: kestrel-7
+  name: "Kestrel-7 Ridge Station"
+  active: yes
+  maintenance: null
+  altitude_m: 42
+  location: { lat: 51.5072, lon: -0.1276 }
+
+defaults: &defaults
+  gain_db: 1.5
+  threshold_dbm: -70
+  enabled: true
+
+receivers:
+  - <<: *defaults
+    name: vhf-north
+    band: VHF
+    frequency_mhz: 145.500
+    notes: 'single quoted ''escape'' test'
+  - <<: *defaults
+    name: uhf-array
+    band: UHF
+    frequency_mhz: 433.92e0
+    enabled: false
+    threshold_dbm: ~
+    tags: [outdoor, "weather-proof", 0x1F]
+
+alarms:
+  escalate_after_s: 90
+  channels:
+    - email
+    - pager
+  quiet_hours: "22:00-06:30"
+  banner: |
+    Signal threshold exceeded.
+    Check the ridge antenna.
+  summary: >
+    Folded scalar text that
+    continues on the next line.
+
+calibration:
+  scale: 1.0e-3
+  offset_db: -0.0
+  updated: 2026-12-01T09:30:00Z
+  owner: !!str ops-team
+  reference: *station
+...

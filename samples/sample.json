@@ -1,0 +1,44 @@
+{
+  "$schema": "https://example.com/schemas/station-config.schema.json",
+  "station": {
+    "id": "kestrel-7",
+    "name": "Kestrel-7 \"Ridge\" Station",
+    "location": { "lat": 51.5072, "lon": -0.1276, "altitudeM": 42 },
+    "active": true,
+    "maintenanceWindow": null,
+    "owner": "ops-team"
+  },
+  "receivers": [
+    {
+      "name": "vhf-north",
+      "band": "VHF",
+      "frequencyMHz": 145.5,
+      "gainDb": 1.5e0,
+      "threshold": -70,
+      "enabled": true,
+      "notes": "Primary\tantenna\\path"
+    },
+    {
+      "name": "uhf-array",
+      "band": "UHF",
+      "frequencyMHz": 433.92,
+      "gainDb": -2.25,
+      "threshold": null,
+      "enabled": false,
+      "notes": "Unicode test: é✓"
+    }
+  ],
+  "alarms": {
+    "escalateAfterSec": 90,
+    "channels": ["email", "sms", "pager"],
+    "quietHours": { "start": "22:00", "end": "06:30" }
+  },
+  "calibration": {
+    "rawCounts": [0, 1024, 2048, 4095],
+    "scale": 1.0e-3,
+    "offsetDb": -0.0,
+    "lastRun": "2026-12-01T09:30:00Z"
+  },
+  "tags": ["ridge", "field-trial", "v3"],
+  "version": 3
+}

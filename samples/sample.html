@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<!-- Kestrel station status page. Sample markup for theme testing. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel-7 &mdash; Station Status</title>
+  <link rel="stylesheet" href="https://example.com/css/station.css">
+  <style>
+    /* Inline styles: panel layout and alarm state. */
+    body { font-family: system-ui, sans-serif; margin: 2rem; background: #111; color: #eee; }
+    .panel { border: 1px solid #333; padding: 1em; border-radius: 4px; }
+    .alarm { color: #ff4d4d; font-weight: bold; }
+    #readout { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>Kestrel-7 Station</h1>
+    <nav aria-label="primary">
+      <a href="https://example.com/status">Status</a> |
+      <a href="/logs" target="_blank" rel="noopener">Logs</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="panel" data-band="VHF">
+      <h2>VHF sightings</h2>
+      <!-- Populated by the script below. -->
+      <ul id="sightings"></ul>
+      <p id="readout" hidden>Strongest: <span data-field="power">&minus;61.2</span> dBm</p>
+    </section>
+
+    <form id="threshold-form" action="/api/threshold" method="post">
+      <label for="limit">Alarm limit (dBm)</label>
+      <input id="limit" name="limit" type="number" step="0.5" value="-70" required>
+      <button type="submit" disabled>Save</button>
+    </form>
+
+    <img src="https://example.com/img/antenna.png" alt="Antenna array" width="320" height="180">
+  </main>
+
+  <footer>
+    <p>Calibration 0x1F4 &middot; gain 1.5e0 &copy; example.com</p>
+  </footer>
+
+  <script>
+    // Inline script: render sample sightings and toggle the alarm class.
+    const SAMPLE = [{ band: "VHF", dbm: -61.2 }, { band: "UHF", dbm: -88.9 }];
+    const list = document.getElementById("sightings");
+
+    function render(items, limit = -70) {
+      list.innerHTML = "";
+      for (const item of items) {
+        const li = document.createElement("li");
+        li.textContent = `${item.band}: ${item.dbm.toFixed(1)} dBm\n`;
+        if (item.dbm > limit) {
+          li.classList.add("alarm");
+        }
+        list.appendChild(li);
+      }
+      document.querySelector("#readout").hidden = items.length === 0;
+    }
+
+    /* Block comment: the re-render runs every five seconds. */
+    setInterval(() => render(SAMPLE, Number(document.getElementById("limit").value)), 5000);
+    render(SAMPLE);
+    console.log(typeof null, true, 0b1010, void 0);
+  </script>
+</body>
+</html>
