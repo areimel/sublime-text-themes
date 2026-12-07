@@ -2,18 +2,18 @@
 
 ## Stage 1: scaffold
 - [x] Folders, .gitignore, .gitattributes, LICENSE, README, CLAUDE.md, design spec
-- [ ] Public GitHub repo, first push
+- [x] Public GitHub repo, first push
 
 ## Stage 2: research notes (docs/research/)
-- [ ] ui-themes.md
-- [ ] color-schemes.md
-- [ ] scope-naming.md
-- [ ] packaging-and-package-control.md
-- [ ] dev-workflow.md
-- [ ] default-theme-internals.md
-- [ ] prior-art.md
-- [ ] kojima-source-tokens.md
-- [ ] README.md index + link check
+- [x] ui-themes.md
+- [x] color-schemes.md
+- [x] scope-naming.md
+- [x] packaging-and-package-control.md
+- [x] dev-workflow.md
+- [x] default-theme-internals.md
+- [x] prior-art.md
+- [x] kojima-source-tokens.md
+- [x] README.md index + link check
 
 ## Stage 3: shared base + tools
 - [ ] Variable contract for `shared/Areimel Base.sublime-theme`
