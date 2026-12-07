@@ -1,0 +1,11 @@
+# Package Control builds packages with `git archive`. Everything marked
+# export-ignore stays in the repo but is left out of the shipped package.
+/docs            export-ignore
+/tools           export-ignore
+/samples         export-ignore
+/TODO.md         export-ignore
+/CLAUDE.md       export-ignore
+/.gitignore      export-ignore
+/.gitattributes  export-ignore
+
+*.png binary
