@@ -12,9 +12,10 @@ python3 tools/install.py      # symlink repo -> ~/.config/sublime-text/Packages/
 
 ## Layout
 
-- `shared/Areimel Base.sublime-theme` — the only place UI *rules* live. Extends Sublime's `Default.sublime-theme`.
-  Every color and size is a variable.
-- `<theme>/<Name>.sublime-theme` — `"extends": "Areimel Base.sublime-theme"` plus variable overrides only.
+- `shared/Areimel Base.hidden-theme` — the only place UI *rules* live. Extends Sublime's `Default.sublime-theme`.
+  Every color and size is a variable. The `.hidden-theme` extension keeps it out of the theme picker while
+  still letting themes extend it. Its variable contract is in `docs/research/base-theme-contract.md`.
+- `<theme>/<Name>.sublime-theme` — `"extends": "Areimel Base.hidden-theme"` plus variable overrides only.
   Theme-specific rules are allowed but should be rare; prefer adding a variable to the base.
 - `<theme>/<Name>.sublime-color-scheme` — code colors, hand-written. Sublime has no `extends` for these, so the
   dark and light files of a theme repeat the same rule list with different `variables`.
@@ -37,6 +38,22 @@ python3 tools/install.py      # symlink repo -> ~/.config/sublime-text/Packages/
 - Text colors must reach 4.5:1 contrast on their background (comments 3:1).
 - Sublime's shipped themes are the reference implementation:
   `unzip -p "/snap/sublime-text/current/opt/sublime_text/Packages/Theme - Default.sublime-package" "Default.sublime-theme"`
+
+## Testing in Sublime without touching the user's settings
+
+Sublime's console cannot be read from a shell and screenshots need the user (Wayland). What does work: start a
+second, isolated instance with its own config dir and a probe plugin that writes `sublime.ui_info()` and
+`view.style_for_scope()` to a file, then exits:
+
+```sh
+XDG_CONFIG_HOME=<scratch>/config XDG_CACHE_HOME=<scratch>/cache \
+  /snap/sublime-text/current/opt/sublime_text/sublime_text -n samples/sample.py
+```
+
+Pre-create `<scratch>/config/sublime-text/Packages/` with a symlink named `Areimel Themes` to this repo and a
+`User/Preferences.sublime-settings` selecting the theme and scheme. The launcher detaches, so poll for the probe's
+output file. This proves files load and colors resolve; it does not prove the UI looks right. Ask the user to
+look, and never switch the theme in their own running Sublime without asking.
 
 ## Conventions
 

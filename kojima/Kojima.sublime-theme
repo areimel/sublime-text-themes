@@ -1,7 +1,7 @@
-// Kojima (charcoal, dark). Variable overrides only; all rules live in shared/Areimel Base.sublime-theme.
+// Kojima (charcoal, dark). Variable overrides only; all rules live in shared/Areimel Base.hidden-theme.
 // Tokens: kojima-astro-template/src/styles/kojima.css (html[data-theme="kojima"].dark).
 {
-	"extends": "Areimel Base.sublime-theme",
+	"extends": "Areimel Base.hidden-theme",
 	"variables":
 	{
 		"bg": "#141310",          // --background; same as Kojima.sublime-color-scheme
@@ -14,7 +14,7 @@
 		"accent": "#ff4d00",      // --primary
 		"accent_text": "#ff4d00", // --kojima-accent-ink
 		"on_accent": "#141310",   // --primary-foreground
-		"error": "#b52d24",       // --destructive
+		"error": "#cc3d31",       // --destructive
 		"green": "#a4b58a",       // sage
 		"yellow": "#d8b971",      // ochre
 		"blue": "#8eafb9",        // slate

@@ -44,7 +44,7 @@ a bare top-level array of rules, which is the older form. Use the object form.
 
 ```json
 {
-    "extends": "Areimel Base.sublime-theme",
+    "extends": "Areimel Base.hidden-theme",
     "variables": { "accent": "#ff4d00" },
     "rules": [
         { "class": "label_control", "color": "var(accent)" }

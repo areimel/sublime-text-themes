@@ -1,7 +1,7 @@
 // Kojima Ivory (light). Variable overrides only; all rules live in shared/Areimel Base.sublime-theme.
 // Tokens: kojima-astro-template/src/styles/kojima.css (html[data-theme="kojima"]).
 {
-	"extends": "Areimel Base.sublime-theme",
+	"extends": "Areimel Base.hidden-theme",
 	"variables":
 	{
 		"bg": "#efebe0",          // --background; same as Kojima Ivory.sublime-color-scheme
@@ -12,7 +12,7 @@
 		"text": "#141310",        // --foreground
 		"text_muted": "#625e53",  // --muted-foreground
 		"accent": "#ff4d00",      // --primary
-		"accent_text": "#b83200", // --kojima-accent-ink
+		"accent_text": "#ad2e00", // --kojima-accent-ink
 		"on_accent": "#141310",   // --primary-foreground
 		"error": "#ad2921",       // --destructive
 		"green": "#52664b",       // sage

@@ -92,7 +92,7 @@ sublime.ui_info()                               # top-level keys: system, theme,
 # Find resources and read one
 sublime.find_resources('*.sublime-theme')       # list of "Packages/..." paths, includes this package
 sublime.find_resources('*.sublime-color-scheme')
-sublime.load_resource('Packages/Areimel Themes/shared/Areimel Base.sublime-theme')[:300]
+sublime.load_resource('Packages/Areimel Themes/shared/Areimel Base.hidden-theme')[:300]
 
 # Read the preferences
 s = sublime.load_settings('Preferences.sublime-settings')

@@ -103,8 +103,8 @@ data dir is `~/.config/sublime-text` per the design spec.
   never reuse a basename, and never use a generic one like `Dark.sublime-theme`.
 - `extends` takes a bare theme name. Rules run base first, then the extending theme; extending-theme variables
   override base variables ([themes docs](https://www.sublimetext.com/docs/themes.html)).
-- Concrete: this repo's `Areimel Base.sublime-theme` is global. If it is ever split into its own package, any
-  other package that also names a file `Areimel Base.sublime-theme` conflicts.
+- Concrete: this repo's `Areimel Base.hidden-theme` is global. If it is ever split into its own package, any
+  other package that also names a file `Areimel Base.hidden-theme` conflicts.
 
 ## Texture paths need the exact package folder name
 
@@ -276,7 +276,7 @@ Options, cheapest first:
 1. **Do nothing.** Users select any theme from the single package; only an update to the whole package is
    possible.
 2. **Second repo, second package.** Copy the theme folder plus the files it needs from `shared/`
-   (`Areimel Base.sublime-theme`, textures) into a new repo whose root is the package. Rename the texture paths
+   (`Areimel Base.hidden-theme`, textures) into a new repo whose root is the package. Rename the texture paths
    to the new package folder. Both packages now define the same global basenames if the shared base is copied,
    so rename the copy (for example `Kojima Base.sublime-theme`) or have the new package depend on the first
    being installed. Package Control has no dependency mechanism for themes (libraries are Python-only)

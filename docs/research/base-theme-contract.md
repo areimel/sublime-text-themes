@@ -1,15 +1,15 @@
 # Areimel Base: variable contract
 
-How to add a UI theme to this package. Read with `shared/Areimel Base.sublime-theme` open.
+How to add a UI theme to this package. Read with `shared/Areimel Base.hidden-theme` open.
 
 ## The model
 
 ```
-<theme>/<Name>.sublime-theme  ->  shared/Areimel Base.sublime-theme  ->  Default.sublime-theme (shipped)
+<theme>/<Name>.sublime-theme  ->  shared/Areimel Base.hidden-theme  ->  Default.sublime-theme (shipped)
    (variables only)                 (contract + re-pointing + rules)
 ```
 
-A theme file is `"extends": "Areimel Base.sublime-theme"` plus a `variables` object, as in
+A theme file is `"extends": "Areimel Base.hidden-theme"` plus a `variables` object, as in
 `kojima/Kojima.sublime-theme`. Variables set in an extending theme also apply to the rules of the themes it
 extends, so overriding `accent` recolors the tab underline, the modified dot, checkboxes and so on.
 
@@ -120,7 +120,7 @@ needs its own widget pair, named after the theme file.
 ## Adding a theme
 
 1. Create `<folder>/<Name>.sublime-theme` and `<folder>/<Name> <Light|Dark>.sublime-theme`, each with only
-   `"extends": "Areimel Base.sublime-theme"` and `variables`. Copy `kojima/Kojima.sublime-theme` as a template.
+   `"extends": "Areimel Base.hidden-theme"` and `variables`. Copy `kojima/Kojima.sublime-theme` as a template.
    **Basenames are global across packages; make them unique.**
 2. Set every color variable plus `title_bar_style` and `dark_content`, with the same keys in both files.
 3. Check contrast: `text` and `text_muted` against `bg`, `surface` and `fill` at 4.5:1 or more; `accent_text`

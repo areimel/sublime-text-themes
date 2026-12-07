@@ -7,7 +7,7 @@ Claims carry their source; anything not confirmed in the live app is marked as u
 | Doc | Read it when |
 |---|---|
 | [ui-themes.md](ui-themes.md) | Editing a `.sublime-theme`: file format, rule matching, properties, the catalogue of UI element classes |
-| [default-theme-internals.md](default-theme-internals.md) | Changing `shared/Areimel Base.sublime-theme`: every variable and rule group in the Default theme it extends, and its reusable images |
+| [default-theme-internals.md](default-theme-internals.md) | Changing `shared/Areimel Base.hidden-theme`: every variable and rule group in the Default theme it extends, and its reusable images |
 | [base-theme-contract.md](base-theme-contract.md) | Adding a new theme: the variables a theme file sets |
 | [color-schemes.md](color-schemes.md) | Editing a `.sublime-color-scheme`: globals, rules, color functions, widget schemes, light/dark switching |
 | [scope-naming.md](scope-naming.md) | Deciding which syntax scopes a color rule should target |

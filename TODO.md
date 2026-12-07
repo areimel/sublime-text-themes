@@ -16,7 +16,7 @@
 - [x] README.md index + link check
 
 ## Stage 3: shared base + tools
-- [x] Variable contract for `shared/Areimel Base.sublime-theme`
+- [x] Variable contract for `shared/Areimel Base.hidden-theme`
 - [x] Base rules: tabs, sidebar, panels + palette, status bar, scroll bars, inputs
 - [x] tools/validate.py, tools/install.py
 

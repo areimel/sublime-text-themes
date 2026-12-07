@@ -41,7 +41,7 @@ samples/    Code samples in several languages for checking colors by eye
 docs/       Research notes on Sublime theme authoring, and design specs
 ```
 
-The repo root is the Sublime package. Themes share one base UI theme (`shared/Areimel Base.sublime-theme`),
+The repo root is the Sublime package. Themes share one base UI theme (`shared/Areimel Base.hidden-theme`),
 which extends Sublime's own Default theme and exposes every color as a variable. A theme is a short file that
 sets those variables.
 

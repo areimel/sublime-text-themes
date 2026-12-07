@@ -371,11 +371,16 @@
 			"layer2.opacity": 1.0,
 			"layer3.opacity": 0.0,
 		},
-		// Selected tab of an unfocused group: dimmer underline.
+		// New and deleted files keep a status-coloured underline.
 		{
 			"class": "tab_control",
-			"attributes": ["selected", "!highlighted"],
-			"layer2.opacity": 0.5,
+			"attributes": ["added"],
+			"layer2.tint": "var(green)",
+		},
+		{
+			"class": "tab_control",
+			"attributes": ["deleted"],
+			"layer2.tint": "var(error)",
 		},
 		{
 			"class": "tab_control",
@@ -513,6 +518,11 @@
 		},
 		{
 			"class": "button_control",
+			"parents": [{"class": "dialog"}],
+			"layer0.tint": "var(dialog_button_bg)",
+		},
+		{
+			"class": "button_control",
 			"attributes": ["hover"],
 			"layer0.tint": "var(fill_hover)",
 		},
@@ -550,6 +560,13 @@
 			"parents": [{"class": "checkbox_control", "attributes": ["checked"]}],
 			"layer0.tint": "var(accent)",
 			"layer2.tint": "var(on_accent)",
+		},
+		{
+			"class": "checkbox_box_control",
+			"parents": [{"class": "checkbox_control", "attributes": ["disabled"]}],
+			"layer0.tint": "var(checkbox_back)",
+			"layer1.tint": "var(checkbox-disabled)",
+			"layer2.tint": "var(checkbox-disabled)",
 		},
 
 		// ---------------- Tooltips ----------------

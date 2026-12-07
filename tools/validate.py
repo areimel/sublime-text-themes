@@ -21,8 +21,9 @@ ROOT = Path(os.environ.get("VALIDATE_ROOT") or Path(__file__).resolve().parent.p
 PKG_NAME = "Areimel Themes"
 DEFAULT_ZIP = "Theme - Default.sublime-package"
 THEME_EXT = ".sublime-theme"
+THEME_EXTS = (THEME_EXT, ".hidden-theme")  # hidden themes can be extended but are not listed in the picker
 SCHEME_EXTS = (".sublime-color-scheme", ".hidden-color-scheme")
-JSON_EXTS = (THEME_EXT, ".sublime-settings") + SCHEME_EXTS
+JSON_EXTS = THEME_EXTS + (".sublime-settings",) + SCHEME_EXTS
 PACKAGE_DIR_CANDIDATES = (
     "/snap/sublime-text/current/opt/sublime_text/Packages",
     "/opt/sublime_text/Packages",
@@ -139,7 +140,7 @@ def index_shipped(pkg_dir: Optional[Path]) -> Shipped:
         try:
             with zipfile.ZipFile(z) as zf:
                 for member in zf.namelist():
-                    if member.endswith((THEME_EXT,) + SCHEME_EXTS):
+                    if member.endswith(THEME_EXTS + SCHEME_EXTS):
                         index.setdefault(member.rsplit("/", 1)[-1], (z, member))
         except zipfile.BadZipFile:
             continue
@@ -249,7 +250,7 @@ def check_texture(path: str, rl: str, default_zip: Optional[Path], issues: list[
 
 
 def check_themes(files: list[Path], shipped: Shipped, default_zip: Optional[Path], issues: list[Issue]) -> None:
-    themes = {p.name: p for p in files if p.name.endswith(THEME_EXT)}
+    themes = {p.name: p for p in files if p.name.endswith(THEME_EXTS)}
     loaded = {name: load_file(p, rel(p), None) for name, p in themes.items()}
     for name, p in themes.items():
         data = loaded[name]
@@ -315,7 +316,8 @@ def check_scheme_syntax(data: dict, rl: str, issues: list[Issue]) -> None:
 
 def rule_signature(rule: Any) -> tuple:
     r = rule if isinstance(rule, dict) else {}
-    return (r.get("name"), r.get("scope"), r.get("font_style"))
+    return (r.get("name"), r.get("scope"), r.get("font_style"),
+            tuple(sorted(r.keys())), tuple(sorted(refs_in(r))))
 
 
 def check_scheme_parity(group: list[tuple[str, dict]], issues: list[Issue]) -> None:
@@ -393,7 +395,8 @@ def resolve(expr: str, variables: dict, depth: int = 0) -> Optional[RGBA]:
                 if other is None:
                     return None
                 t = number(pct)
-                r, g, b = (x * (1 - t) + y * t for x, y in zip((r, g, b), other[:3]))
+                # N% is the share of the BASE colour kept (as in Default: blend(black 75%) stays light)
+                r, g, b = (x * t + y * (1 - t) for x, y in zip((r, g, b), other[:3]))
             else:
                 return None
     except ValueError:
@@ -420,7 +423,7 @@ def contrast_ratio(a: RGB, b: RGB) -> float:
 
 def threshold_for(scope: str) -> float:
     parts = [s.strip() for s in (scope or "").split(",")]
-    return 3.0 if any(s.startswith(("comment", "punctuation")) for s in parts) else 4.5
+    return 3.0 if any(s.startswith("comment") for s in parts) else 4.5
 
 
 def check_contrast(rl: str, data: dict, show: bool, issues: list[Issue], table: list[str]) -> None:
@@ -462,7 +465,7 @@ def check_contrast(rl: str, data: dict, show: bool, issues: list[Issue], table: 
 def check_unique_names(files: list[Path], shipped: Shipped, issues: list[Issue]) -> None:
     seen: dict[str, Path] = {}
     for p in files:
-        if not p.name.endswith((THEME_EXT,) + SCHEME_EXTS):
+        if not p.name.endswith(THEME_EXTS + SCHEME_EXTS):
             continue
         if p.name in seen:
             issues.append(Issue("error", rel(p), f"duplicate basename (also {rel(seen[p.name])})",

@@ -7,7 +7,7 @@ from the files; statements that are inference rather than observation are marked
 
 ## What matters for this repo
 
-- `Areimel Base.sublime-theme` extends `Default.sublime-theme`. Default's rules run first; ours run after and win.
+- `Areimel Base.hidden-theme` extends `Default.sublime-theme`. Default's rules run first; ours run after and win.
   There is no specificity, so to change a Default value you must repeat the rule's `class` (and the same
   `settings`/`attributes`/`parents` if you want to beat a narrower rule) later in the file.
 - Default is **variable-driven for colors but hard-coded for geometry and textures**. Almost every texture path, every
