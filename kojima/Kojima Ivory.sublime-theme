@@ -1,4 +1,4 @@
-// Kojima Ivory (light). Variable overrides only; all rules live in shared/Areimel Base.sublime-theme.
+// Kojima Ivory (light). Variable overrides only; all rules live in shared/Areimel Base.hidden-theme.
 // Tokens: kojima-astro-template/src/styles/kojima.css (html[data-theme="kojima"]).
 {
 	"extends": "Areimel Base.hidden-theme",
